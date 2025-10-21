@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background-color: #0a0a0a;
+    background-image: 
+        linear-gradient(rgba(0,255,0,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,0,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: #00ff00;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    gap: 2vh;
+}
+
+/* Game container */
+#gameContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-height: 95vh;
+    overflow: hidden;
+    gap: 2vh;
+}
+
+/* Title */
+h1 {
+    font-size: 3vh;
+    color: #ffcc00;
+    text-shadow: 2px 2px #000;
+    margin: 0 0 2vh 0;
+}
+
+/* Hangman canvas */
+#hangmanCanvas {
+    background-color: #000;
+    border: 3px solid #00ff00;
+    image-rendering: pixelated;
+    box-shadow: 0 0 20px rgba(0,255,0,0.6);
+    width: 40vh;
+    height: 40vh;
+    max-width: 70vw;
+    max-height: 70vh;
+    margin: 0 0 2vh 0;
+}
+
+/* Player + Hint display */
+#playerHintDisplay {
+    font-size: 2vh;
+    color: #ffcc00;
+    text-shadow: 0 0 4px #ffcc00;
+    margin-bottom: 1.5vh;
+}
+
+/* Word display */
+#wordDisplay {
+    font-size: 2.5vh;
+    letter-spacing: 8px;
+    color: #00ff00;
+    text-shadow: 0 0 4px #00ff00;
+    margin: 1.5vh 0;
+    min-height: 4vh;
+    max-width: 90vw;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Wrong guesses display */
+#wrongCount {
+    font-size: 2.5vh;
+    color: #ff3300;
+    text-shadow: 0 0 4px #ff3300;
+    margin: 1.5vh 0;
+}
+
+/* Controls wrapper: horizontal always */
+#controls {
+    display: flex;
+    flex-direction: row;  /* horizontal input + buttons */
+    align-items: center;
+    justify-content: center;
+    gap: 1.5vw;
+    margin: 2vh 0;
+    flex-wrap: wrap; /* wrap if too wide */
+}
+
+/* Input box */
+input#letter {
+    width: 40px;
+    font-size: 2vh;
+    text-align: center;
+    padding: 0.4vh;
+    border: 2px solid #00ff00;
+    background-color: #000;
+    color: #00ff00;
+    text-shadow: 0 0 1px #00ff00;
+}
+
+/* Buttons */
+button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 2vh;
+    padding: 0.4vh 0.8vw;
+    background-color: #000;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+    cursor: pointer;
+    text-shadow: 0 0 1px #00ff00;
+}
+
+button:hover {
+    background-color: #00ff00;
+    color: #000;
+    text-shadow: none;
+}
+
+/* Result message */
+#result {
+    font-size: 2.5vh;
+    color: #ffcc00;
+    text-shadow: 0 0 4px #ffcc00;
+    margin: 2vh 0;
+}
+
+/* Desktop overrides */
+@media screen and (min-width: 801px) {
+    #controls {
+        flex-direction: row;
+        justify-content: center;
+        gap: 1.5vw;
+    }
+}
+
+/* Mobile overrides */
+@media screen and (max-width: 800px) {
+    h1 { font-size: 6vh; margin-bottom: 3vh; }
+    #wordDisplay { font-size: 6vh; letter-spacing: 5px; min-height: 10vh; max-width: 95vw; margin: 2vh 0; }
+    #wrongCount { font-size: 4.5vh; margin: 2vh 0; }
+    input#letter { font-size: 6vh; width: 12vh; }
+    button { font-size: 5.5vh; padding: 1vh 3vw; }
+    #playerHintDisplay { font-size: 4vh; margin-bottom: 2vh; }
+    #result { font-size: 5vh; margin: 2vh 0; }
+    #hangmanCanvas { width: 85vw; height: 85vw; max-width: none; max-height: none; margin-bottom: 3vh; }
+
+    /* Controls horizontal on mobile as well */
+    #controls {
+        flex-direction: row;
+        gap: 4vw;
+    }
+}

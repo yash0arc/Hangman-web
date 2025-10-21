@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Retro Hangman</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Hangman Game</h1>
+    <canvas id="hangmanCanvas" width="400" height="400"></canvas>
+    <p id="hintDisplay"></p>
+    <p id="wordDisplay"></p>
+    <p id="wrongCount">Wrong guesses: 0</p>
+
+    <input id="letter" type="text" maxlength="1">
+    <button onclick="guessLetter()">Guess</button>
+    <button onclick="startGame()">Reset Game</button>
+
+    <p id="result"></p>
+    <script src="script.js"></script>
+</body>
+</html>
